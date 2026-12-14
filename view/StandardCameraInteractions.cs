@@ -25,10 +25,11 @@ namespace f3
 
         public CameraInteractionState CheckCameraControls(InputState input)
         {
-            if (Input.GetKeyDown(KeyCode.LeftAlt) || 
+            IMouseAndKeyboardInputSource mouseAndKeyboard = InputExtension.Get.MouseAndKeyboard;
+            if (mouseAndKeyboard.GetKeyDown(KeyCode.LeftAlt) ||
                 InputExtension.Get.GamepadLeftShoulder.Pressed || InputExtension.Get.GamepadRightShoulder.Pressed)
                 return CameraInteractionState.BeginCameraAction;
-            else if (Input.GetKeyUp(KeyCode.LeftAlt) 
+            else if (mouseAndKeyboard.GetKeyUp(KeyCode.LeftAlt)
                         || (InputExtension.Get.GamepadLeftShoulder.Released && InputExtension.Get.GamepadRightShoulder.Down == false)
                         || (InputExtension.Get.GamepadRightShoulder.Released && InputExtension.Get.GamepadLeftShoulder.Down == false ) )
                 return CameraInteractionState.EndCameraAction;
@@ -38,6 +39,7 @@ namespace f3
 
         public void DoCameraControl(FScene scene, fCamera mainCamera, InputState input)
         {
+            IMouseAndKeyboardInputSource mouseAndKeyboard = InputExtension.Get.MouseAndKeyboard;
             Vector2f mouseDelta = InputExtension.Get.Mouse.PositionDelta;
             Vector2f stick1 = InputExtension.Get.GamepadLeftStick.Position;
             Vector2f stick2 = InputExtension.Get.GamepadRightStick.Position;
@@ -46,14 +48,14 @@ namespace f3
             float dx2 = stick2.x;
             float dy2 = stick2.y;
 
-            if (Input.GetMouseButton(0)) {
+            if (mouseAndKeyboard.GetMouseButton(0)) {
                 mainCamera.Manipulator().SceneOrbit(scene, mainCamera, MouseOrbitSpeed * dx, MouseOrbitSpeed * dy);
 
-            } else if (Input.GetMouseButton(1)) {
+            } else if (mouseAndKeyboard.GetMouseButton(1)) {
                 mainCamera.Manipulator().SceneZoom(scene, mainCamera, -MouseZoomSpeed * dy);
                 //mainCamera.Manipulator().ScenePan(scene, mainCamera, 0.05f * dx, 0);
 
-            } else if (Input.GetMouseButton(2)) {
+            } else if (mouseAndKeyboard.GetMouseButton(2)) {
                 mainCamera.Manipulator().ScenePan(scene, mainCamera, MousePanSpeed * dx, MousePanSpeed * dy);
 
             } else if (InputExtension.Get.GamepadRightShoulder.Down) {
@@ -98,10 +100,11 @@ namespace f3
 
         public CameraInteractionState CheckCameraControls(InputState input)
         {
-            if (Input.GetKeyDown(KeyCode.LeftAlt) ||
+            IMouseAndKeyboardInputSource mouseAndKeyboard = InputExtension.Get.MouseAndKeyboard;
+            if (mouseAndKeyboard.GetKeyDown(KeyCode.LeftAlt) ||
                 InputExtension.Get.GamepadLeftShoulder.Pressed || InputExtension.Get.GamepadRightShoulder.Pressed)
                 return CameraInteractionState.BeginCameraAction;
-            else if (Input.GetKeyUp(KeyCode.LeftAlt)
+            else if (mouseAndKeyboard.GetKeyUp(KeyCode.LeftAlt)
                         || (InputExtension.Get.GamepadLeftShoulder.Released && InputExtension.Get.GamepadRightShoulder.Down == false)
                         || (InputExtension.Get.GamepadRightShoulder.Released && InputExtension.Get.GamepadLeftShoulder.Down == false))
                 return CameraInteractionState.EndCameraAction;
@@ -111,6 +114,7 @@ namespace f3
 
         public void DoCameraControl(FScene scene, fCamera mainCamera, InputState input)
         {
+            IMouseAndKeyboardInputSource mouseAndKeyboard = InputExtension.Get.MouseAndKeyboard;
             Vector2f mouseDelta = InputExtension.Get.Mouse.PositionDelta;
             Vector2f stick1 = InputExtension.Get.GamepadLeftStick.Position;
             Vector2f stick2 = InputExtension.Get.GamepadRightStick.Position;
@@ -119,7 +123,7 @@ namespace f3
             float dx2 = stick2.x;
             float dy2 = stick2.y;
 
-            if (Input.GetMouseButton(0)) {
+            if (mouseAndKeyboard.GetMouseButton(0)) {
                 if (input.bShiftKeyDown) {
                     if (UseAdaptive)
                         mainCamera.Manipulator().SceneAdaptivePan(scene, mainCamera, MousePanSpeed * dx, MousePanSpeed * dy);
@@ -134,13 +138,13 @@ namespace f3
                     mainCamera.Manipulator().SceneOrbit(scene, mainCamera, MouseOrbitSpeed * dx, MouseOrbitSpeed * dy);
                 }
 
-            } else if (Input.GetMouseButton(1)) {
+            } else if (mouseAndKeyboard.GetMouseButton(1)) {
                 if (UseAdaptive)
                     mainCamera.Manipulator().SceneAdaptiveZoom(scene, mainCamera, -MouseZoomSpeed * dy);
                 else
                     mainCamera.Manipulator().SceneZoom(scene, mainCamera, -MouseZoomSpeed * dy);
 
-            } else if (Input.GetMouseButton(2)) {
+            } else if (mouseAndKeyboard.GetMouseButton(2)) {
                 if (UseAdaptive)
                     mainCamera.Manipulator().SceneAdaptivePan(scene, mainCamera, MousePanSpeed * dx, MousePanSpeed * dy);
                 else
@@ -184,7 +188,8 @@ namespace f3
 
         public CameraInteractionState CheckCameraControls(InputState input)
         {
-            if (Input.GetKeyDown(KeyCode.LeftAlt)) {
+            IMouseAndKeyboardInputSource mouseAndKeyboard = InputExtension.Get.MouseAndKeyboard;
+            if (mouseAndKeyboard.GetKeyDown(KeyCode.LeftAlt)) {
                 return CameraInteractionState.BeginCameraAction;
             } else if (InputExtension.Get.GamepadLeftShoulder.Pressed || InputExtension.Get.GamepadRightShoulder.Pressed) {
 
@@ -192,7 +197,7 @@ namespace f3
                     unfreezer = (FContext.ActiveContext_HACK.MouseController as VRMouseCursorController).RequestFreezeCursor();
 
                 return CameraInteractionState.BeginCameraAction;
-            } else if (Input.GetKeyUp(KeyCode.LeftAlt)
+            } else if (mouseAndKeyboard.GetKeyUp(KeyCode.LeftAlt)
                          || (InputExtension.Get.GamepadLeftShoulder.Released && InputExtension.Get.GamepadRightShoulder.Down == false)
                          || (InputExtension.Get.GamepadRightShoulder.Released && InputExtension.Get.GamepadLeftShoulder.Down == false)) {
                 end_camera_action();
@@ -220,8 +225,9 @@ namespace f3
 
         public void DoCameraControl(FScene scene, fCamera mainCamera, InputState input)
         {
+            IMouseAndKeyboardInputSource mouseAndKeyboard = InputExtension.Get.MouseAndKeyboard;
             if (bInAction == false) {
-                if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2)) {
+                if (mouseAndKeyboard.GetMouseButtonDown(0) || mouseAndKeyboard.GetMouseButtonDown(1) || mouseAndKeyboard.GetMouseButtonDown(2)) {
                     curPos2D = new Vector2(0, 0);
                     rcInfo = new CameraManipulator.RateControlInfo(curPos2D.ToVector2f());
                     bInAction = bUsingMouse = true;
@@ -238,11 +244,11 @@ namespace f3
                 curPos2D.x += mouseDelta.x;
                 curPos2D.y += mouseDelta.y;
 
-                if (Input.GetMouseButton(0)) {
+                if (mouseAndKeyboard.GetMouseButton(0)) {
                     mainCamera.Manipulator().SceneRateControlledFly(scene, mainCamera, curPos2D.ToVector2f(), rcInfo);
-                } else if (Input.GetMouseButton(1)) {
+                } else if (mouseAndKeyboard.GetMouseButton(1)) {
                     mainCamera.Manipulator().SceneRateControlledZoom(scene, mainCamera, curPos2D.ToVector2f(), rcInfo);
-                } else if (Input.GetMouseButton(2)) {
+                } else if (mouseAndKeyboard.GetMouseButton(2)) {
                     mainCamera.Manipulator().SceneRateControlledEgogentricPan(scene, mainCamera, curPos2D.ToVector2f(), rcInfo);
                 }
             }

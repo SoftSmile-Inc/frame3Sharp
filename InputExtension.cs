@@ -140,6 +140,12 @@ namespace f3
             get { if (Singleton == null) Singleton = new InputExtension(); return Singleton; }
         }
 
+        readonly IMouseAndKeyboardInputSource defaultInput = new UnityMouseAndKeyboardInputSource();
+
+        // Set to null to restore Unity mouse and keyboard input.
+        public IMouseAndKeyboardInputSource InputOverride { get; set; }
+        public IMouseAndKeyboardInputSource MouseAndKeyboard => InputOverride ?? defaultInput;
+
         public InputMouse Mouse;
 
         public InputTrigger GamepadLeft;
@@ -164,10 +170,10 @@ namespace f3
             if (UnityUtil.InputAxisExists("Mouse X") && UnityUtil.InputAxisExists("Mouse Y")) {
                 Func<float> wheelFunc = () => { return 0; };
                 if (UnityUtil.InputAxisExists("Mouse ScrollWheel"))
-                    wheelFunc = () => { return Input.GetAxis("Mouse ScrollWheel"); };
+                    wheelFunc = () => { return MouseAndKeyboard.WheelDelta; };
                 Mouse = new InputMouse(
-                    () => { return new Vector2f(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")); }, 
-                    () => { return new Vector2f(Input.mousePosition.x, Input.mousePosition.y); },
+                    () => { return MouseAndKeyboard.Delta; },
+                    () => { Vector3 position = MouseAndKeyboard.Position; return new Vector2f(position.x, position.y); },
                     wheelFunc);
             } else {
                 Mouse = InputMouse.NoMouse;

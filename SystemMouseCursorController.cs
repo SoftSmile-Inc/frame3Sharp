@@ -41,8 +41,9 @@ namespace f3 {
 		public void Update ()
         {
             // just convert current system mouse position into ray
-            CurrentWorldRay = ((Camera)context.ActiveCamera).ScreenPointToRay(Input.mousePosition).ToRay3f();
-            CurrentUIRay = ((Camera)context.OrthoUICamera).ScreenPointToRay(Input.mousePosition).ToRay3f();
+            Vector3 position = InputExtension.Get.MouseAndKeyboard.Position;
+            CurrentWorldRay = ((Camera)context.ActiveCamera).ScreenPointToRay(position).ToRay3f();
+            CurrentUIRay = ((Camera)context.OrthoUICamera).ScreenPointToRay(position).ToRay3f();
         }
 
 
